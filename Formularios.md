@@ -1,0 +1,60 @@
+Los formularios de QPR se crean y modifican en:
+
+**/src/flavors/quepasa/config.json**
+
+Ahora existen algunos formularios, por ejemplo el de calidad de agua tiene el siguiente formato (sin todos los inputs):
+
+    "place":{
+       ...
+       {
+          "category": "agua-calidad",
+          "formId": "agua-calidad",
+          "includeOnForm": true,
+          "includeOnList": true,
+          "name": "location_type",
+          "datasetSlug": "quepasa-input",
+          "icon_url": "/static/css/images/markers/marker-agua.svg",
+          "value": "agua-calidad",
+          "label": "Calidad Del Agua",
+          "geospatialAnalysis": [
+            {
+              "name": "subbasin_name",
+              "type": "pointInPolygon",
+              "analysisTarget": "riachuelo-subbasins.geojson",
+              "propertiesToPluck": [
+                {
+                   "name": "NOMBRE"
+                }
+              ]
+            }
+          ],
+          "visibleLayerGroupIds": [
+            "riachuelo-subbasins"
+          ],
+          "multi_stage": [{
+              "start_field_index": 1,
+              "end_field_index": 2,
+              "header": "Calidad del Agua",
+              "description": ""
+            },{
+              "start_field_index": 3,
+              "end_field_index": 4,
+              "header": "Calidad del Agua",
+              "description": ""
+            }
+          ],
+          "fields": [
+            {
+              "name": "lng-lat",
+              "type": "lng_lat"
+            },
+            {
+              "name": "intro-calidad-agua",
+              "type": "informational_html",
+              "content": "<h3>¿Querés compartir una situación vinculada a la calidad de agua en la cuenca Matanza-Riachuelo?</h1><br><h4>¡Completá el siguiente formulario!</h3><br><br>"
+            },
+          ]
+       }
+    }
+
+...
