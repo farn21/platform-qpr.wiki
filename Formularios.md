@@ -57,4 +57,66 @@ Ahora existen algunos formularios, por ejemplo el de calidad de agua tiene el si
        }
     }
 
-...
+## Como crear un formulario
+
+En la sección **place** dentro de la lista **place_detail** se debe crear un nuevo "objeto":
+
+    "place": {
+      "place_detail": [{
+        ...
+      }]
+    }
+
+Los atributos iniciales de ese objeto, tienen información general del formulario:
+
+    "category": "agua-calidad",
+    "formId": "agua-calidad",
+    "includeOnForm": true,
+    "includeOnList": true,
+    "name": "location_type",
+    "datasetSlug": "quepasa-input",
+    "icon_url": "/static/css/images/markers/marker-agua.svg",
+    "value": "agua-calidad",
+    "label": "Calidad Del Agua",
+    "geospatialAnalysis": [
+      {
+        "name": "subbasin_name",
+        "type": "pointInPolygon",
+        "analysisTarget": "riachuelo-subbasins.geojson",
+        "propertiesToPluck": [
+          {
+            "name": "NOMBRE"
+          }
+         ]
+       }
+     ]
+
+**Category** y **formId** son identificadores dentro de la interfáz de usuario.
+**datasetSlug** es el identificador en relación a los datasets guardados en la API.
+
+#### Formulario por etapas
+
+El formulario puede ser dividido en etapas:
+
+    "multi_stage": [{
+        "start_field_index": 1,
+        "end_field_index": 2,
+        "header": "Calidad del Agua",
+        "description": ""
+    },{
+        "start_field_index": 3,
+        "end_field_index": 4,
+        "header": "Calidad del Agua",
+        "description": ""
+    }]
+
+Se debe agregar **Multi stage**, que es una lista de objetos con propiedades que indican:
+
+**Start Field Index** es el índice que indica a partir de que campo de la lista de campos se debe mostrar.
+**End Field Index** es el índice que indica el último de los campos de la lista de campos se debe mostrar.
+
+Entonces, si tenemos 4 campos divididos en 2 etapas, puede ser representado como el ejemplo anterior.
+
+#### Campos del formulario
+
+Los campos tienen distintas opciónes:
