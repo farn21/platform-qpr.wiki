@@ -91,8 +91,8 @@ Los atributos iniciales de ese objeto, tienen información general del formulari
        }
      ]
 
-**Category** y **formId** son identificadores dentro de la interfáz de usuario.
-**datasetSlug** es el identificador en relación a los datasets guardados en la API.
+- **Category** y **formId** son identificadores dentro de la interfáz de usuario.
+- **datasetSlug** es el identificador en relación a los datasets guardados en la API.
 
 #### Formulario por etapas
 
@@ -112,11 +112,28 @@ El formulario puede ser dividido en etapas:
 
 Se debe agregar **Multi stage**, que es una lista de objetos con propiedades que indican:
 
-**Start Field Index** es el índice que indica a partir de que campo de la lista de campos se debe mostrar.
-**End Field Index** es el índice que indica el último de los campos de la lista de campos se debe mostrar.
+- **Start Field Index** es el índice que indica a partir de que campo de la lista de campos se debe mostrar.
+- **End Field Index** es el índice que indica el último de los campos de la lista de campos se debe mostrar.
 
 Entonces, si tenemos 4 campos divididos en 2 etapas, puede ser representado como el ejemplo anterior.
 
 #### Campos del formulario
 
-Los campos tienen distintas opciónes:
+Los campos son objetos que van dentro de la lista **fields**:
+
+    "place": {
+      "place_detail": [{
+         "fields": [{
+            ...
+         }]
+      }]
+    }
+
+- **Name**: identificador para el campo
+- **Type**: tipo de campo:
+    -  ****
+- **Prompt**: texto título del campo, solo se muestra en el formulario, no se incluye en la base de datos.
+- **Display_prompt**: texto título del campo que solo se guarda en la base de datos y se muestra en la visualización del reporte.
+- **hidden_default**: Activa ó desactiva por defecto el ocultamiento. Esto se utiliza como trigger de otro campo.
+- **Optional**: Declara si el campo es requerido o no.
+- **Content**: 
