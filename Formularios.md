@@ -133,7 +133,7 @@ Los campos son objetos que van dentro de la lista **fields**:
 - **Type**: tipo de campo:
     -  ****
 - **Prompt**: texto título del campo, solo se muestra en el formulario, no se incluye en la base de datos.
-- **Display_prompt**: texto título del campo que solo se guarda en la base de datos y se muestra en la visualización del reporte.
-- **hidden_default**: Activa ó desactiva por defecto el ocultamiento. Esto se utiliza como trigger de otro campo.
+- **Display Prompt**: texto título del campo que solo se guarda en la base de datos y se muestra en la visualización del reporte.
+- **Hidden Default**: Activa ó desactiva por defecto el ocultamiento. Esto se utiliza como trigger de otro campo.
 - **Optional**: Declara si el campo es requerido o no.
 - **Content**: 
