@@ -57,7 +57,7 @@ Ahora existen algunos formularios, por ejemplo el de calidad de agua tiene el si
        }
     }
 
-## Como crear un formulario
+# Crear un formulario
 
 En la sección **place** dentro de la lista **place_detail** se debe crear un nuevo "objeto":
 
@@ -94,7 +94,7 @@ Los atributos iniciales de ese objeto, tienen información general del formulari
 - **Category** y **formId** son identificadores dentro de la interfáz de usuario.
 - **datasetSlug** es el identificador en relación a los datasets guardados en la API.
 
-#### Formulario por etapas
+## Formulario por etapas
 
 El formulario puede ser dividido en etapas:
 
@@ -117,7 +117,7 @@ Se debe agregar **Multi stage**, que es una lista de objetos con propiedades que
 
 Entonces, si tenemos 4 campos divididos en 2 etapas, puede ser representado como el ejemplo anterior.
 
-#### Campos del formulario
+## Campos del formulario
 
 Los campos son objetos que van dentro de la lista **fields**:
 
@@ -131,9 +131,140 @@ Los campos son objetos que van dentro de la lista **fields**:
 
 - **Name**: identificador para el campo
 - **Type**: tipo de campo:
-    -  ****
+    -  **text**: indica que es un campo de tipo input text.
+    -  **textarea**: indica que es un área de campo.
+    -  **dropdown**: indica que es un campo de selección.
+    -  **big_checkbox**: indica que es un combo múltiple.
+    -  **big_radio**: indica que es un combo de tipo radio.
+    -  **informational_html**: indica que es un elemento de texto abierto.
 - **Prompt**: texto título del campo, solo se muestra en el formulario, no se incluye en la base de datos.
 - **Display Prompt**: texto título del campo que solo se guarda en la base de datos y se muestra en la visualización del reporte.
 - **Hidden Default**: Activa ó desactiva por defecto el ocultamiento. Esto se utiliza como trigger de otro campo.
 - **Optional**: Declara si el campo es requerido o no.
-- **Content**: 
+- **Content**: Es el contenido incluido para el tipo de campo en el formulario. Por ejemplo, para **dropdown** va una lista de opciones y para **informational_html** un texto abierto.
+
+#### Contenido del campo
+
+**big_checkbox**
+
+Necesita que agregue una lista de opciónes:
+
+    {
+        "name": "proteccion",
+        "type": "big_checkbox",
+        "prompt": "¿Por qué motivos crees que este espacio cuenta con algún tipo de protección o reconocimiento por parte de las autoridades?",
+        "hidden_default": true,
+        "display_prompt": "Motivos de espacio",
+        "optional": false,
+        "content": [
+          {
+            "label": "Porque es un área natural importante para el ecosistema",
+            "value": "porque-natural-ecosistema"
+          },{
+            "label": "Por su biodiversidad",
+            "value": "por-biodiversidad"
+          },{
+            "label": "Porque es un espacio recreativo y social frecuentado por la comunidad",
+            "value": "porque-espacio-recreativo"
+          }
+         ]
+    }
+
+**dropdown**
+
+Es igual que big_checkbox:
+
+    {
+        "name": "proteccion",
+        "type": "dropdown",
+        "prompt": "¿Por qué motivos crees que este espacio cuenta con algún tipo de protección o reconocimiento por parte de las autoridades?",
+        "hidden_default": true,
+        "display_prompt": "Motivos de espacio",
+        "optional": false,
+        "content": [
+          {
+            "label": "Porque es un área natural importante para el ecosistema",
+            "value": "porque-natural-ecosistema"
+          },{
+            "label": "Por su biodiversidad",
+            "value": "por-biodiversidad"
+          },{
+            "label": "Porque es un espacio recreativo y social frecuentado por la comunidad",
+            "value": "porque-espacio-recreativo"
+          }
+         ]
+    }
+
+**big_radio**
+
+Es igual que big_checkbox:
+
+
+    {
+        "name": "proteccion",
+        "type": "big_checkbox",
+        "prompt": "¿Por qué motivos crees que este espacio cuenta con algún tipo de protección o reconocimiento por parte de las autoridades?",
+        "hidden_default": true,
+        "display_prompt": "Motivos de espacio",
+        "optional": false,
+        "content": [
+          {
+            "label": "Porque es un área natural importante para el ecosistema",
+            "value": "porque-natural-ecosistema"
+          },{
+            "label": "Por su biodiversidad",
+            "value": "por-biodiversidad"
+          },{
+            "label": "Porque es un espacio recreativo y social frecuentado por la comunidad",
+            "value": "porque-espacio-recreativo"
+          }
+         ]
+    }
+
+**informational_html**
+
+    {
+        "name": "proteccion",
+        "type": "informational_html",
+        "prompt": "",
+        "content": "<p>Mensaje</p>"
+    }
+
+#### Triggers
+
+Los triggers son funciones que tiene un campo para activar o desactivar otros campos. 
+
+Si tenemos un multiplechoice con dos elementos, **Si** y **No**, y al seleccionar una opción debería responder otra pregunta, agregamos la relacion de campos por el nombre (name):
+
+    {
+        "name": "proteccion",
+        "type": "big_checkbox",
+        "prompt": "Pregunta",
+        "display_prompt": "Pregunta",
+        "triggers": [
+          {
+            "value": "si",
+            "targets": [
+               "si-respuesta"
+            ]
+          }
+        ],
+        "content": [
+          {
+            "label": "Si",
+            "value": "si"
+          },{
+            "label": "No",
+            "value": "no"
+          }
+         ]
+    },{
+        "name": "si-respuesta",
+        "type": "text",
+        "prompt": "Pregunta 2",
+        "display_prompt": "Pregunta 2",
+        "hidden_default": true
+    }
+
+En el caso del campo **si-respuesta**, siempre debe tener el campo **hidden_default** en *true*.
+
