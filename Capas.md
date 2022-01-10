@@ -1,5 +1,3 @@
-Las capas se aplican a mapbox como **vector** o como **raster**.
-
 Para agregar una nueva capa hay que editar **config.json**.
 
 #### Agregar la fuente al proyecto
