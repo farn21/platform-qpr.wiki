@@ -1,0 +1,3 @@
+- [Capas](https://github.com/farn21/platform-qpr/wiki/Capas)
+- [Formularios](https://github.com/farn21/platform-qpr/wiki/Formularios)
+- [Captcha](https://github.com/farn21/platform-qpr/wiki/Captcha)
